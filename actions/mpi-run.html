@@ -1,0 +1,214 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>core/mpi-run &mdash; kuristo 0.8.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=486e5634"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="assemble/hdf5" href="assemble-hdf5.html" />
+    <link rel="prev" title="run (Shell Commands)" href="run.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            kuristo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface.html">User Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_workflows.html">Writing Workflows</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Built-in Actions</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="run.html">run (Shell Commands)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">core/mpi-run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#example-usage-basic-mpi-command">Example Usage - Basic MPI Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-usage-parameterized-scaling-study">Example Usage - Parameterized Scaling Study</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#arguments">Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mpi-launcher-configuration">MPI Launcher Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="assemble-hdf5.html">assemble/hdf5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-rate.html">checks/convergence-rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csv-diff.html">checks/csv-diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exodiff.html">checks/exodiff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h5diff.html">checks/h5diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regex.html">checks/regex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regex-float.html">checks/regex-float</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_actions.html">Custom Actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">kuristo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Built-in Actions</a></li>
+      <li class="breadcrumb-item active">core/mpi-run</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/actions/mpi-run.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="core-mpi-run">
+<h1>core/mpi-run<a class="headerlink" href="#core-mpi-run" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">core/mpi-run</span></code> action executes parallel commands using an MPI process launcher.
+It automatically communicates the required number of processes to Kuristo’s resource
+scheduler and constructs the launcher command (e.g. <code class="docutils literal notranslate"><span class="pre">mpirun</span> <span class="pre">-np</span> <span class="pre">&lt;N&gt;</span> <span class="pre">&lt;command&gt;</span></code>).</p>
+<section id="example-usage-basic-mpi-command">
+<h2>Example Usage - Basic MPI Command<a class="headerlink" href="#example-usage-basic-mpi-command" title="Link to this heading"></a></h2>
+<p>Run an MPI simulation binary with 4 ranks:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run parallel simulation</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">core/mpi-run</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">num-procs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">      </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./simulate --input mesh.exo --output results.h5</span>
+</pre></div>
+</div>
+</section>
+<section id="example-usage-parameterized-scaling-study">
+<h2>Example Usage - Parameterized Scaling Study<a class="headerlink" href="#example-usage-parameterized-scaling-study" title="Link to this heading"></a></h2>
+<p>Combine <code class="docutils literal notranslate"><span class="pre">core/mpi-run</span></code> with a strategy matrix to run strong or weak scaling studies:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scaling</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strong scaling study</span>
+<span class="w">    </span><span class="nt">strategy</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">matrix</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">np</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">4</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">run</span>
+<span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">core/mpi-run</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">num-procs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ matrix.np }}</span>
+<span class="w">          </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./simulate --scale --output results_${{ matrix.np }}.h5</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">run</span></code> (string, required)</dt><dd><p>The command or executable with arguments to execute under MPI. Can be provided under <code class="docutils literal notranslate"><span class="pre">with:</span></code>
+or directly on the step via <code class="docutils literal notranslate"><span class="pre">run:</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">num-procs</span></code> (integer, optional, default: <code class="docutils literal notranslate"><span class="pre">1</span></code>)</dt><dd><p>Number of MPI processes (ranks) to launch. Kuristo uses this value to allocate CPU cores
+from the system resource pool. Accepts integers or matrix expressions like <code class="docutils literal notranslate"><span class="pre">${{</span> <span class="pre">matrix.np</span> <span class="pre">}}</span></code>.
+Also accepts the alias <code class="docutils literal notranslate"><span class="pre">num-cores</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="mpi-launcher-configuration">
+<h2>MPI Launcher Configuration<a class="headerlink" href="#mpi-launcher-configuration" title="Link to this heading"></a></h2>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">core/mpi-run</span></code> uses <code class="docutils literal notranslate"><span class="pre">mpirun</span></code> as the MPI launcher. You can customize the launcher
+executable (e.g., to <code class="docutils literal notranslate"><span class="pre">srun</span></code> or <code class="docutils literal notranslate"><span class="pre">mpiexec</span></code>) in your configuration file or via environment variable:</p>
+<ul>
+<li><p><strong>In configuration file</strong> (<code class="docutils literal notranslate"><span class="pre">.kuristo/config.yaml</span></code>):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">runner</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">mpi-launcher</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">srun</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Via environment variable</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">KURISTO_MPI_LAUNCHER</span><span class="o">=</span>srun
+</pre></div>
+</div>
+</li>
+</ul>
+<div class="admonition-notes admonition">
+<p class="admonition-title">Notes</p>
+<ul class="simple">
+<li><p>Kuristo’s scheduler ensures that concurrent jobs never exceed the total available core limit.
+Setting <code class="docutils literal notranslate"><span class="pre">num-procs:</span> <span class="pre">8</span></code> guarantees that 8 cores are reserved while the step is running.</p></li>
+<li><p>Standard step options like <code class="docutils literal notranslate"><span class="pre">working-directory</span></code>, <code class="docutils literal notranslate"><span class="pre">env</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout-minutes</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">continue-on-error</span></code> are fully supported with <code class="docutils literal notranslate"><span class="pre">core/mpi-run</span></code>.</p></li>
+</ul>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="run.html"><span class="doc">run (Shell Commands)</span></a></p></li>
+<li><p><a class="reference internal" href="assemble-hdf5.html"><span class="doc">assemble/hdf5</span></a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="run.html" class="btn btn-neutral float-left" title="run (Shell Commands)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="assemble-hdf5.html" class="btn btn-neutral float-right" title="assemble/hdf5" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, David Andrs.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

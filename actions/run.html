@@ -1,0 +1,205 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>run (Shell Commands) &mdash; kuristo 0.8.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=486e5634"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="core/mpi-run" href="mpi-run.html" />
+    <link rel="prev" title="Built-in Actions" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            kuristo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface.html">User Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_workflows.html">Writing Workflows</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Built-in Actions</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">run (Shell Commands)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#example-usage-single-command">Example Usage - Single Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-usage-multi-line-script">Example Usage - Multi-line Script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-usage-capturing-output">Example Usage - Capturing Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#arguments-step-options">Arguments &amp; Step Options</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mpi-run.html">core/mpi-run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assemble-hdf5.html">assemble/hdf5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-rate.html">checks/convergence-rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csv-diff.html">checks/csv-diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exodiff.html">checks/exodiff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h5diff.html">checks/h5diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regex.html">checks/regex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regex-float.html">checks/regex-float</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_actions.html">Custom Actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">kuristo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Built-in Actions</a></li>
+      <li class="breadcrumb-item active">run (Shell Commands)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/actions/run.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="run-shell-commands">
+<h1>run (Shell Commands)<a class="headerlink" href="#run-shell-commands" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">run</span></code> action is the default execution action in Kuristo. Whenever a job step
+defines <code class="docutils literal notranslate"><span class="pre">run:</span></code> without specifying <code class="docutils literal notranslate"><span class="pre">uses:</span></code>, Kuristo executes the commands using
+a local shell (by default <code class="docutils literal notranslate"><span class="pre">sh</span></code>).</p>
+<section id="example-usage-single-command">
+<h2>Example Usage - Single Command<a class="headerlink" href="#example-usage-single-command" title="Link to this heading"></a></h2>
+<p>Execute a simple command or script:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Build project</span>
+<span class="w">    </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">make -j4</span>
+</pre></div>
+</div>
+</section>
+<section id="example-usage-multi-line-script">
+<h2>Example Usage - Multi-line Script<a class="headerlink" href="#example-usage-multi-line-script" title="Link to this heading"></a></h2>
+<p>Use the YAML block scalar <code class="docutils literal notranslate"><span class="pre">|</span></code> to execute a sequence of commands:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Mesh generation and simulation</span>
+<span class="w">    </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">./generate_mesh.py --resolution fine --output mesh.exo</span>
+<span class="w">      </span><span class="no">./simulate --mesh mesh.exo --output results.h5</span>
+</pre></div>
+</div>
+</section>
+<section id="example-usage-capturing-output">
+<h2>Example Usage - Capturing Output<a class="headerlink" href="#example-usage-capturing-output" title="Link to this heading"></a></h2>
+<p>Assign an <code class="docutils literal notranslate"><span class="pre">id</span></code> to a step to make its standard output available to later steps:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run benchmark</span>
+<span class="w">    </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bench</span>
+<span class="w">    </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./run_benchmark --json</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Check result</span>
+<span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">checks/regex</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ steps.bench.output }}</span>
+<span class="w">      </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="s">"BENCHMARK_PASSED"</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments-step-options">
+<h2>Arguments &amp; Step Options<a class="headerlink" href="#arguments-step-options" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">run</span></code> (string, required)</dt><dd><p>The shell command(s) or script to execute.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">shell</span></code> (string, optional, default: <code class="docutils literal notranslate"><span class="pre">&quot;sh&quot;</span></code>)</dt><dd><p>Shell executable to execute the commands with (e.g. <code class="docutils literal notranslate"><span class="pre">sh</span></code>, <code class="docutils literal notranslate"><span class="pre">bash</span></code>, <code class="docutils literal notranslate"><span class="pre">zsh</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">num-cores</span></code> (integer, optional, default: <code class="docutils literal notranslate"><span class="pre">1</span></code>)</dt><dd><p>Number of CPU cores required for this step. Kuristo allocates these cores from the
+available pool during execution.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">working-directory</span></code> (string, optional)</dt><dd><p>Directory in which to execute the command. If omitted, the job’s working directory is used.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">env</span></code> (dictionary, optional)</dt><dd><p>Step-specific environment variables passed to the subshell. Merged with job-level environment variables.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">timeout-minutes</span></code> (integer, optional, default: <code class="docutils literal notranslate"><span class="pre">60</span></code>)</dt><dd><p>Maximum time allowed for the command to run, in minutes. If exceeded, the process is terminated
+with return code 124.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">continue-on-error</span></code> (boolean, optional, default: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">true</span></code>, a failure in this step does not cause the job to fail immediately.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (string, optional)</dt><dd><p>Identifier for the step, allowing downstream steps to reference its standard output
+via <code class="docutils literal notranslate"><span class="pre">${{</span> <span class="pre">steps.&lt;id&gt;.output</span> <span class="pre">}}</span></code>.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="mpi-run.html"><span class="doc">core/mpi-run</span></a></p></li>
+<li><p><a class="reference internal" href="../writing_workflows.html"><span class="doc">Writing Workflows</span></a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Built-in Actions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mpi-run.html" class="btn btn-neutral float-right" title="core/mpi-run" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, David Andrs.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
