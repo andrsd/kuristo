@@ -38,7 +38,9 @@ class ActionFactory:
             )
         elif get_action(step.uses):
             cls = get_action(step.uses)
-            params = step.params
+            params = step.params.copy() if step.params is not None else {}
+            if "run" not in params and step.run is not None:
+                params["run"] = step.run
             if context is not None:
                 params = interpolate_value(params, context.vars)
             return cls(

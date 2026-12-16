@@ -10,7 +10,7 @@ class ShellAction(ProcessAction):
     def __init__(self, name, context: Context, commands, **kwargs) -> None:
         super().__init__(name, context, **kwargs)
         self._commands = commands
-        self._n_cores = kwargs.get("num_cores", 1)
+        self._n_cores = int(kwargs.get("num_cores", 1))
 
     def create_command(self):
         return self._commands

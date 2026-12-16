@@ -19,7 +19,7 @@ class MPIAction(ProcessAction):
             **kwargs,
         )
         self._commands = kwargs.get("run", "")
-        self._n_ranks = kwargs.get("num-procs", 1)
+        self._n_ranks = int(kwargs.get("num-procs", kwargs.get("num-cores", 1)))
 
     @property
     def num_cores(self):
