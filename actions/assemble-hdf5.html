@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>assemble/hdf5 &mdash; kuristo 0.8.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=486e5634"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="checks/convergence-rate" href="convergence-rate.html" />
+    <link rel="prev" title="Built-in Actions" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            kuristo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface.html">User Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_workflows.html">Writing Workflows</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Built-in Actions</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">assemble/hdf5</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#example-usage">Example Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#output-hdf5-structure">Output HDF5 Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#arguments">Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-rate.html">checks/convergence-rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csv-diff.html">checks/csv-diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exodiff.html">checks/exodiff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h5diff.html">checks/h5diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regex.html">checks/regex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regex-float.html">checks/regex-float</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_actions.html">Custom Actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">kuristo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Built-in Actions</a></li>
+      <li class="breadcrumb-item active">assemble/hdf5</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/actions/assemble-hdf5.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="assemble-hdf5">
+<h1>assemble/hdf5<a class="headerlink" href="#assemble-hdf5" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">assemble/hdf5</span></code> action collects dataset outputs across all job variations of a
+strategy matrix and stacks them into a single, unified HDF5 file. It also writes the
+matrix variables as coordinate datasets at the root of the output file.</p>
+<section id="example-usage">
+<h2>Example Usage<a class="headerlink" href="#example-usage" title="Link to this heading"></a></h2>
+<p>In this example, each matrix job runs a simulation with different MPI process counts
+and writes individual results files (e.g. <code class="docutils literal notranslate"><span class="pre">results_1.h5</span></code>, <code class="docutils literal notranslate"><span class="pre">results_2.h5</span></code>). The
+collector job then assembles the outputs:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">strong-scaling</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strong scaling study</span>
+<span class="w">    </span><span class="nt">strategy</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">matrix</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">np</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">4</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">run</span>
+<span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">core/mpi-run</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">num-procs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ matrix.np }}</span>
+<span class="w">          </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./simulate --output results_${{ matrix.np }}.h5</span>
+
+<span class="w">  </span><span class="nt">assemble</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assemble results</span>
+<span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">strong-scaling</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">collect</span>
+<span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assemble/hdf5</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results_${{ matrix.np }}.h5</span>
+<span class="w">          </span><span class="nt">datasets</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/timers/solve_time</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/convergence/residuals</span>
+<span class="w">          </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scaling_study.h5</span>
+</pre></div>
+</div>
+</section>
+<section id="output-hdf5-structure">
+<h2>Output HDF5 Structure<a class="headerlink" href="#output-hdf5-structure" title="Link to this heading"></a></h2>
+<p>The generated output file (<code class="docutils literal notranslate"><span class="pre">scaling_study.h5</span></code>) contains:</p>
+<ul class="simple">
+<li><p><strong>Coordinate Datasets</strong>:
+Each matrix variable is saved at the root matching its variable name (e.g. <code class="docutils literal notranslate"><span class="pre">/np</span></code> with values <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">4,</span> <span class="pre">8]</span></code>).</p></li>
+<li><p><strong>Assembled Datasets</strong>:
+Each specified dataset is stacked along axis 0 in the order of the matrix combinations:
+- If a dataset is a <strong>scalar</strong> in each file, it becomes a <strong>1D array</strong> of shape <code class="docutils literal notranslate"><span class="pre">(N,)</span></code>.
+- If a dataset is an <strong>array/vector</strong> of shape <code class="docutils literal notranslate"><span class="pre">(M,)</span></code> in each file, it is stacked into a <strong>2D array</strong> of shape <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">M)</span></code>.
+- Metadata attributes <code class="docutils literal notranslate"><span class="pre">source_job</span></code> and <code class="docutils literal notranslate"><span class="pre">coordinates</span></code> are attached to each dataset.</p></li>
+</ul>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">input</span></code> (string, required)</dt><dd><p>Path template for the per-variant HDF5 files containing matrix expressions (e.g. <code class="docutils literal notranslate"><span class="pre">results_${{</span> <span class="pre">matrix.np</span> <span class="pre">}}.h5</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">datasets</span></code> (list of strings or string, required)</dt><dd><p>Path(s) of the dataset(s) within the input HDF5 files to extract and assemble (e.g. <code class="docutils literal notranslate"><span class="pre">/timers/solve_time</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">output</span></code> (string, required)</dt><dd><p>Path to the assembled output HDF5 file.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">from</span></code> (string, optional)</dt><dd><p>Name of the upstream matrix job to collect from. If omitted, Kuristo automatically infers it
+from the job’s <code class="docutils literal notranslate"><span class="pre">needs</span></code> dependencies.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">allow-missing</span></code> (boolean, optional, default: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">false</span></code>, any missing input file or missing dataset causes the step to fail.
+If <code class="docutils literal notranslate"><span class="pre">true</span></code>, missing combinations are filled with <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (for floating-point datasets) or <code class="docutils literal notranslate"><span class="pre">0</span></code>,
+and warnings are reported in the step output.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Built-in Actions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="convergence-rate.html" class="btn btn-neutral float-right" title="checks/convergence-rate" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, David Andrs.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
