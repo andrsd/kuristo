@@ -102,6 +102,7 @@ class Job:
             working_directory=job_spec.working_directory,
             defaults=job_spec.defaults,
             matrix=matrix,
+            job_spec=job_spec,
         )
         self._context.env.update((var, str(val)) for var, val in job_spec.env.items())
         self._steps = self._build_steps(job_spec)

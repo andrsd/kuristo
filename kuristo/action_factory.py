@@ -42,7 +42,10 @@ class ActionFactory:
             if "run" not in params and step.run is not None:
                 params["run"] = step.run
             if context is not None:
+                raw_keys = getattr(cls, "raw_params", [])
+                raw_values = {k: params[k] for k in raw_keys if k in params}
                 params = interpolate_value(params, context.vars)
+                params.update(raw_values)
             return cls(
                 step.name,
                 context,

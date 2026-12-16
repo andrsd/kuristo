@@ -1,4 +1,5 @@
 from kuristo.actions.action import Action
+from kuristo.actions.assemble_hdf5 import HDF5AssembleAction
 from kuristo.actions.checks_convergence_rate import ConvergenceRateCheck
 from kuristo.actions.checks_cvsdiff import CSVDiffCheck
 from kuristo.actions.checks_exodiff import ExodiffCheck
@@ -18,6 +19,7 @@ __all__ = [
     "FunctionAction",
     "CSVDiffCheck",
     "H5DiffCheck",
+    "HDF5AssembleAction",
     "MPIAction",
     "RegexBaseAction",
     "RegexCheck",
