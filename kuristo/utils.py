@@ -7,9 +7,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import jinja2
 import networkx as netx
 import yaml
-from jinja2 import Template, TemplateSyntaxError
+from jinja2 import Environment, TemplateSyntaxError
 
 from kuristo.exceptions import UserException
 from kuristo.workflow import JobSpec
@@ -242,9 +243,33 @@ def resolve_run_id(log_dir: Path, run_id: str) -> str:
     return run_id
 
 
-def interpolate_str(text: str, variables: dict) -> str:
+class KuristoJinjaEnvironment(Environment):
+    def getattr(self, obj, attribute):
+        if isinstance(obj, dict) and attribute in obj:
+            return obj[attribute]
+        return super().getattr(obj, attribute)
+
+
+_jinja_env = KuristoJinjaEnvironment()
+
+
+def normalize_template_text(text: str) -> str:
     normalized = text.replace("${{", "{{")
-    template = Template(normalized)
+    normalized = re.sub(
+        r"\b(matrix|steps)\.([a-zA-Z0-9_]+-[a-zA-Z0-9_-]*)",
+        r"\1['\2']",
+        normalized,
+    )
+    return normalized
+
+
+def interpolate_str(text: str, variables: dict) -> str:
+    if "${{" not in text and "{{" not in text:
+        if variables is None:
+            raise TypeError("variables cannot be None")
+        return text
+    normalized = normalize_template_text(text)
+    template = _jinja_env.from_string(normalized)
     return template.render(**variables)
 
 
@@ -258,7 +283,21 @@ def interpolate_value(value, variables: dict):
     """
     if isinstance(value, str):
         try:
-            return interpolate_str(value, variables)
+            stripped = value.strip()
+            if stripped.startswith("${{") and stripped.endswith("}}") and value.count("${{") == 1:
+                inner = stripped[3:-2].strip()
+                normalized_inner = re.sub(
+                    r"\b(matrix|steps)\.([a-zA-Z0-9_]+-[a-zA-Z0-9_-]*)",
+                    r"\1['\2']",
+                    inner,
+                )
+                expr = _jinja_env.compile_expression(normalized_inner, undefined_to_none=False)
+                res = expr(**variables)
+                if isinstance(res, jinja2.runtime.Undefined):
+                    return ""
+                return res
+            else:
+                return interpolate_str(value, variables)
         except TemplateSyntaxError as exp:
             raise UserException(
                 f"Jinja template syntax error in expression '{value}': {exp.message}"
