@@ -137,6 +137,8 @@ class JobSpec(BaseModel):
     labels: Optional[List[str]] = None
     # Working directory
     _work_dir: str = PrivateAttr("")
+    # Workflow reference
+    _workflow: Optional[Any] = PrivateAttr(default=None)
 
     @property
     def id(self):
@@ -144,6 +146,16 @@ class JobSpec(BaseModel):
         Return job ID
         """
         return self._id
+
+    @property
+    def workflow(self):
+        """
+        Return workflow this job belongs to
+        """
+        return self._workflow
+
+    def set_workflow(self, workflow):
+        self._workflow = workflow
 
     @property
     def needs(self) -> List[str]:
@@ -261,6 +273,7 @@ class Workflow(BaseModel):
                 job.set_id(name)
                 job.set_file_name(file_name)
                 job.set_working_directory(os.path.dirname(os.path.abspath(file_name)))
+                job.set_workflow(wf)
             return wf
         else:
             raise UserException("Expected dict as 'data'")

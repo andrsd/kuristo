@@ -11,6 +11,8 @@ class Action(ABC):
 
     def __init__(self, name, context: Context | None, **kwargs) -> None:
         self._cwd = kwargs.get("working_dir", None)
+        if self._cwd is None and context is not None:
+            self._cwd = getattr(context, "working_directory", None)
         self._id = kwargs.get("id", None)
         if name is None:
             self._name = ""
